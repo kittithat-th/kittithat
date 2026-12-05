@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: personal-web
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false   # ใส่ connection string จาก Neon เองตอนสร้าง

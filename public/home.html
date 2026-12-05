@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Personal Web</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Personal Web</div>
+    <div class="right">
+      <span id="who"></span>
+      <button class="ghost" id="logout">ออกจากระบบ</button>
+    </div>
+  </header>
+  <main>
+    <section class="greet">
+      <h1 id="greeting">สวัสดี</h1>
+      <p id="today"></p>
+    </section>
+
+    <section class="grid">
+      <div class="card stat"><div class="label">งานทั้งหมด</div><div class="value" id="sTotal">0</div></div>
+      <div class="card stat"><div class="label">ทำเสร็จแล้ว</div><div class="value" id="sDone">0</div>
+        <div class="progress"><div id="bar"></div></div></div>
+      <div class="card stat"><div class="label">เป็นสมาชิกตั้งแต่</div><div class="value small" id="sSince">–</div></div>
+      <div class="card stat"><div class="label">เวลาตอนนี้</div><div class="clock" id="clock">--:--</div></div>
+    </section>
+
+    <section class="two">
+      <div class="card">
+        <h2>สิ่งที่ต้องทำ</h2>
+        <form class="add" id="addForm">
+          <input id="newTodo" placeholder="เพิ่มงานใหม่..." maxlength="500" autocomplete="off">
+          <button type="submit">เพิ่ม</button>
+        </form>
+        <ul class="todos" id="todos"></ul>
+        <div class="empty" id="empty">ยังไม่มีงาน ลองเพิ่มด้านบน</div>
+      </div>
+      <div class="card">
+        <h2>บัญชีของฉัน</h2>
+        <p>Username: <strong id="uName"></strong></p>
+        <p>เข้าสู่ระบบล่าสุด: <span id="uLast"></span></p>
+        <details>
+          <summary>เปลี่ยน Password</summary>
+          <form id="pwForm">
+            <label for="cur">Password ปัจจุบัน</label>
+            <input id="cur" type="password" autocomplete="current-password">
+            <label for="nw">Password ใหม่</label>
+            <input id="nw" type="password" autocomplete="new-password">
+            <button type="submit">บันทึก</button>
+            <div class="msg" id="pwMsg" role="alert"></div>
+          </form>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script src="/home.js"></script>
+</body>
+</html>
